@@ -17,144 +17,161 @@
 
 <style>
   /* Buttons oben */
-  .bundesland-filter{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    margin:0 0 16px 0;
+  .bundesland-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 16px 0;
   }
-  .bl-filter{
-    appearance:none;
-    border:1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent);
-    background:var(--global-palette3);
-    color:var(--global-palette9);
-    border-radius:999px;
-    height:34px;
-    padding:0 12px;
-    font-size:14px;
-    font-weight:600;
-    cursor:pointer;
-    user-select:none;
+
+  .bl-filter {
+    appearance: none;
+    border: 1px solid color-mix(in srgb, var(--global-palette9) 20%, transparent);
+    background: var(--global-palette3);
+    color: var(--global-palette9);
+    border-radius: 999px;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
   }
-  .bl-filter:hover{
+
+  .bl-filter:hover {
     background: color-mix(in srgb, var(--global-palette3) 85%, var(--global-palette9));
   }
-  .bl-filter.is-active{
-    background:var(--global-palette9);
-    color:var(--global-palette3);
-    border-color:var(--global-palette9);
+
+  .bl-filter.is-active {
+    background: var(--global-palette9);
+    color: var(--global-palette3);
+    border-color: var(--global-palette9);
   }
 
   /* Container – mehr Breite auf der Webseite */
-  #specials-container{
+  #specials-container {
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 16px;
   }
 
   /* Flexbox Grid */
-  .specials-grid{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:22px;
+  .specials-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
     align-items: stretch;
   }
 
   /* Karte als Flex-Column */
-  .special-card{
-    display:flex;
-    flex-direction:column;
-    text-decoration:none;
-    color:inherit;
-    background:#fff;
-    border-radius:5px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-    overflow:hidden;
+  .special-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
     transition: transform 0.08s ease, box-shadow 0.08s ease;
 
     width: calc((100% - (22px * 3)) / 4);
     max-width: 320px;
   }
 
-  .special-card:hover{
-    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  .special-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     transform: translateY(-1px);
   }
-  .special-card:focus-visible{
-    outline:3px solid rgba(0,0,0,0.35);
-    outline-offset:3px;
+
+  .special-card:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.35);
+    outline-offset: 3px;
   }
 
   /* Portrait: feste Höhe reserviert, Hintergrund bis das Bild da ist */
-  .special-portrait{
-    width:100%;
-    height:460px;
-    object-fit:cover;
-    object-position:center top;
-    display:block;
-    background:#e9e9e9;
+  .special-portrait {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    background: #e9e9e9;
   }
 
-  @media (max-width: 700px){
-    .special-card{
+  @media (max-width: 700px) {
+    .special-card {
       width: 100%;
       max-width: 420px;
     }
 
-    .special-portrait{
+    .special-portrait {
       min-height: 500px;
       object-position: center top;
     }
   }
 
-  .special-body{
-    padding:16px 16px 18px 16px;
-    text-align:left;
+  .special-body {
+    padding: 16px 16px 18px 16px;
+    text-align: left;
 
-    display:flex;
-    flex-direction:column;
+    display: flex;
+    flex-direction: column;
     flex: 1;
   }
 
   /* Theme Farbe 9 */
-  .special-card{ align-items:flex-start; }
-  .special-title{
-    font-size:20px;
-    font-weight:700;
-    line-height:1.2;
-    margin:0;
+  .special-card {
+    align-items: flex-start;
+  }
+
+  .special-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
     color: var(--global-palette9);
 
     min-height: calc(1.2em * 2);
   }
-  .special-subtitle{
+
+  .special-subtitle {
     margin-top: 10px;
-    font-size:15px;
+    font-size: 15px;
     color: var(--global-palette9);
     opacity: 0.80;
   }
 
   /* Responsive */
-  @media (max-width: 1100px){
-    .special-card{ width: calc((100% - 22px) / 2); }
+  @media (max-width: 1100px) {
+    .special-card {
+      width: calc((100% - 22px) / 2);
+    }
   }
-  @media (max-width: 700px){
-    .special-card{ width: 100%; max-width: 420px; }
-    .special-portrait{ height: 300px; }
+
+  @media (max-width: 700px) {
+    .special-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .special-portrait {
+      height: 300px;
+    }
   }
 </style>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const PLACEHOLDER_PORTRAIT = "https://keo.at/wp-content/uploads/2026/02/KEO-PLATZHALTER.png";
+    const PLACEHOLDER_PORTRAIT = "http://keo.at/wp-content/uploads/2026/12/KEO-PLATZHALTER.webp";
 
     const businesses = [
       {
         title: "Schlosserei Nakovich GmbH",
         subtitle: "Ing. Herbert Nakovich",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/NAKOVICH.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/NAKOVICH.webp",
         website: "https://keo.at/nakovich_herbert/",
         nick: "Nakovich",
         bundesland: 0
@@ -162,14 +179,14 @@
       {
         title: "Euroschloss Sicherheitstechnik GmbH",
         subtitle: "Ibrahim Beyazit",
-        portrait: "", //"https://keo.at/wp-content/uploads/2026/01/EUROSCHLOSS-HOLZ.png",
+        portrait: "", //"https://keo.at/wp-content/uploads/2026/12/EUROSCHLOSS-HOLZ.webp",
         website: "https://keo.at/beyazit_ibrahim/",
         bundesland: 0
       },
-     {
+      {
         title: "PT Sicherheitstechnik GmbH",
         subtitle: "Alon Abramov",
-        portrait: "http://keo.at/wp-content/uploads/2026/05/Alon-Abramov--e1782116141389.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Alon-Abramov--e1782116141389.webp",
         website: "https://keo.at/abramov_alon/",
         bundesland: 0
       },
@@ -177,35 +194,35 @@
         title: "Schlosserei A.S.S.",
         nick: "Asherov",
         subtitle: "Robert Asherov",
-        portrait: "http://keo.at/wp-content/uploads/2026/05/Robert-Asherov-ASS-e1779513116305.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Robert-Asherov-ASS-e1779513116305.webp",
         website: "https://ass-osv.at",
         bundesland: 0
       },
       {
         title: "Star Schlosserei",
         subtitle: "Hüseyin Bostanci",
-        portrait: "http://keo.at/wp-content/uploads/2026/09/STAR-SCHLOSSEREI-e1789585563901.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/STAR-SCHLOSSEREI-e1789585563901.webp",
         website: "https://star-schlosserei.at",
         bundesland: 0
       },
       {
         title: "Alonkey",
         subtitle: "Ronny Abramov",
-        portrait: "http://keo.at/wp-content/uploads/2026/08/RONNY-ABRAMOV-ALONKEY-e1785848618766.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/RONNY-ABRAMOV-ALONKEY-e1785848618766.webp",
         website: "https://www.alonkey.at",
         bundesland: 0
       },
       {
         title: "TD Schlosserei",
         subtitle: "Onurcan Dereli",
-        portrait: "http://keo.at/wp-content/uploads/2026/08/Onurcan-Dereli-e1785850806831.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Onurcan-Dereli-e1785850806831.webp",
         website: "https://keo.at/dereli_onurcan/",
         bundesland: 1
       },
       {
         title: "Schlosserei & Aufsperrdienst Romsdorfer",
         subtitle: "Thomas Romsdorfer",
-        portrait: "http://keo.at/wp-content/uploads/2026/02/ROMSDORFER.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/ROMSDORFER.webp",
         website: "https://keo.at/romsdorfer_thomas/",
         nick: "Romsdorfer",
         bundesland: 0
@@ -213,7 +230,7 @@
       {
         title: "Sicherheitstechnik Pöllmann",
         subtitle: "Ing. Alexander M. Pöllmann",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/POLLMANN-e1768990973513.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/POLLMANN-e1768990973513.webp",
         website: "https://keo.at/poellmann_alexander/",
         nick: "Pöllmann",
         bundesland: 0
@@ -221,7 +238,7 @@
       {
         title: "Metallbau Schlosserei",
         subtitle: "Senator Ing. Felix Krebs",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/SENATOR-KREBS.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/SENATOR-KREBS.webp",
         website: "https://keo.at/krebs_felix/",
         bundesland: 1
       },
@@ -229,21 +246,21 @@
         title: "Ing. Anton und Julia Beran",
         subtitle: "",
         nick: "Beran",
-        portrait: "http://keo.at/wp-content/uploads/2026/05/Ing.-Anton-und-Julia-BERAN.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Ing.-Anton-und-Julia-BERAN.webp",
         website: "https://keo.at/beran_anton/",
         bundesland: 0
       },
       {
         title: "Entrich Sicherheitssysteme",
         subtitle: "Sabine Entrich-Collantes",
-        portrait: "http://keo.at/wp-content/uploads/2026/05/entrich.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/entrich.webp",
         website: "https://keo.at/entrich_collantes/",
         bundesland: 0
       },
       {
         title: "BISA Sicherheitstechnik GmbH",
         subtitle: "Hilmi, Ömer und Mustafa Bagci",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/BISA-SICHERHEITSTECHNIK-e1768991101632.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/BISA-SICHERHEITSTECHNIK-e1768991101632.webp",
         website: "https://keo.at/bagci/",
         bundesland: 0
       },
@@ -251,7 +268,7 @@
         title: "KommR Mst. Christian Adamovic",
         subtitle: "",
         nick: "Adamovic",
-        portrait: "https://keo.at/wp-content/uploads/2025/12/ChatGPT-Image-30.-Dez.-2025-08_51_13-e1767944490859.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/ChatGPT-Image-30.-Dez.-2025-08_51_13-e1767944490859.webp",
         website: "https://keo.at/adamovic/",
         bundesland: 0
       },
@@ -266,7 +283,7 @@
         title: "Fa. Bierhaus, Ing. W. Wagner",
         subtitle: "Claudia und Walter Wagner",
         nick: "Bierhaus",
-        portrait: "http://keo.at/wp-content/uploads/2026/07/Claudia-und-Walter-Wagner-Bierhaus-Wagner.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Claudia-und-Walter-Wagner-Bierhaus-Wagner.webp",
         website: "https://keo.at/wagner_claudia/",
         bundesland: 0
       },
@@ -287,15 +304,15 @@
       {
         title: "Schlüsselkönig",
         subtitle: "Erich Weitzer",
-        portrait: "http://keo.at/wp-content/uploads/2026/06/Erich-Weitzer-Schlusselkonig-e1781769080446.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Erich-Weitzer-Schlusselkonig-e1781769080446.webp",
         website: "https://keo.at/weitzer_erich/",
         bundesland: 0
       },
       {
         title: "Riva Sicherheitstechnik",
         subtitle: "Chaoulov Murdahai",
-	nick: "Chaoulov",
-        portrait: "http://keo.at/wp-content/uploads/2026/07/RIVA-FOTO-KEO.png",
+        nick: "Chaoulov",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/RIVA-FOTO-KEO.webp",
         website: "https://keo.at/riva/",
         bundesland: 0
       },
@@ -309,36 +326,36 @@
       {
         title: "Barbara Zauchinger Schlosserei e.U.",
         subtitle: "Barbara Zauchinger",
-	nick: "Zauchinger",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/Zauchinger-e1768990861795.png",
+        nick: "Zauchinger",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Zauchinger-e1768990861795.webp",
         website: "https://keo.at/zauchinger_barbara/",
         bundesland: 0
       },
       {
         title: "Sammer Sicherheitstechnik",
         subtitle: "Mag. Michael Sammer",
-        portrait: "https://keo.at/wp-content/uploads/2026/01/MICHAEL-SAMMER.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/MICHAEL-SAMMER.webp",
         website: "https://keo.at/sammer_michael/",
         bundesland: 4
       },
       {
         title: "Bostanci Schlosserei",
         subtitle: "Ali Bostanci",
-        portrait: "http://keo.at/wp-content/uploads/2026/04/ALI-BOSTANCI.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/ALI-BOSTANCI.webp",
         website: "https://keo.at/bostanci_ali/",
         bundesland: 0
       },
       {
         title: "EUROKEY Sicherheitstechnik GmbH",
         subtitle: "Alex, Edi und Robert Kuyenov",
-        portrait: "http://keo.at/wp-content/uploads/2026/06/Eurokey-e1782076827748.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Eurokey-e1782076827748.webp",
         website: "https://keo.at/eurokey/",
         bundesland: 0
       },
       {
         title: "Auböck Sicherheitssysteme GmbH",
         subtitle: "Ing. Stefan Auböck",
-        portrait: "http://keo.at/wp-content/uploads/2026/02/Stefan-AUBOCK.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Stefan-AUBOCK.webp",
         website: "https://keo.at/auboeck_stefan/",
         bundesland: 2
       },
@@ -352,14 +369,14 @@
       {
         title: "Haas GmbH",
         subtitle: "Werner Haas",
-        portrait: "http://keo.at/wp-content/uploads/2026/05/Werner-HAAS-e1782116074359.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Werner-HAAS-e1782116074359.webp",
         website: "https://www.haas-aufsperren.at",
         bundesland: 4
       },
       {
         title: "G. Senft GmbH",
         subtitle: "KommR Mst. Ing. Georg Senft",
-        portrait: "https://keo.at/wp-content/uploads/2025/12/Georg-Senft.png",
+        portrait: "https://keo.at/wp-content/uploads/2026/12/Georg-Senft.webp",
         website: "https://keo.at/senft/",
         bundesland: 0
       }
@@ -372,30 +389,30 @@
     // Wie viele Karten sofort (eager) geladen werden – Rest lazy
     const EAGER_COUNT = 4;
 
-    function normalizeBL(v){
+    function normalizeBL(v) {
       const n = Number(v);
       return Number.isInteger(n) && n >= 0 && n <= 9 ? n : 0;
     }
 
     // http -> https (vermeidet Redirect bzw. Mixed-Content-Blockade)
-    function portraitOrPlaceholder(url){
+    function portraitOrPlaceholder(url) {
       const s = String(url || "").trim().replace(/^http:\/\//i, "https://");
       return s ? s : PLACEHOLDER_PORTRAIT;
     }
 
-    function sortKey(item){
+    function sortKey(item) {
       return String(item.nick || item.title || "").trim();
     }
 
-    function sortedData(arr){
-      return arr.slice().sort((a,b) => {
+    function sortedData(arr) {
+      return arr.slice().sort((a, b) => {
         const cmp = sortKey(a).localeCompare(sortKey(b), "de", { sensitivity: "base" });
         if (cmp !== 0) return cmp;
         return String(a.title).localeCompare(String(b.title), "de", { sensitivity: "base" });
       });
     }
 
-    function render(){
+    function render() {
       container.innerHTML = "";
       const grid = document.createElement("div");
       grid.className = "specials-grid";
@@ -454,7 +471,7 @@
       });
     }
 
-    function setActiveBL(bl){
+    function setActiveBL(bl) {
       blButtons.forEach(b => b.classList.remove("is-active"));
       const active = blButtons.find(b => Number(b.dataset.bl) === bl);
       if (active) active.classList.add("is-active");
